@@ -1,118 +1,88 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
 import React from 'react';
-import type {PropsWithChildren} from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  Text,
-  useColorScheme,
-  View,
-} from 'react-native';
+import {Text, StyleSheet, View, Image} from 'react-native';
 
-import {
-  Colors,
-  DebugInstructions,
-  Header,
-  LearnMoreLinks,
-  ReloadInstructions,
-} from 'react-native/Libraries/NewAppScreen';
-
-type SectionProps = PropsWithChildren<{
-  title: string;
-}>;
-
-function Section({children, title}: SectionProps): React.JSX.Element {
-  const isDarkMode = useColorScheme() === 'dark';
+const App = () => {
   return (
-    <View style={styles.sectionContainer}>
-      <Text
-        style={[
-          styles.sectionTitle,
-          {
-            color: isDarkMode ? Colors.white : Colors.black,
-          },
-        ]}>
-        {title}
-      </Text>
-      <Text
-        style={[
-          styles.sectionDescription,
-          {
-            color: isDarkMode ? Colors.light : Colors.dark,
-          },
-        ]}>
-        {children}
-      </Text>
+    <View style={styles.center}>
+      <Text style={styles.title}>Basic React Native</Text>
+      {/* Logo 1 */}
+      <View style={[styles.logoBox, {backgroundColor: 'white'}]}>
+        <Image
+          style={styles.logo}
+          source={{uri: 'https://reactnative.dev/img/tiny_logo.png'}}
+        />
+      </View>
+      {/* Logo 2 */}
+      <View style={[styles.logoBox, {backgroundColor: 'white'}]}>
+        <Image
+          style={styles.logo}
+          source={{uri: 'https://reactnative.dev/img/tiny_logo.png'}}
+        />
+      </View>
+      {/* Tanda Plus */}
+      <View style={styles.plusContainer}>
+        <View style={styles.plusVertical} />
+        <View style={styles.plusHorizontal} />
+      </View>
     </View>
   );
-}
-
-function App(): React.JSX.Element {
-  const isDarkMode = useColorScheme() === 'dark';
-
-  const backgroundStyle = {
-    backgroundColor: isDarkMode ? Colors.darker : Colors.lighter,
-  };
-
-  return (
-    <SafeAreaView style={backgroundStyle}>
-      <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={backgroundStyle.backgroundColor}
-      />
-      <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
-        style={backgroundStyle}>
-        <Header />
-        <View
-          style={{
-            backgroundColor: isDarkMode ? Colors.black : Colors.white,
-          }}>
-          <Section title="Step One">
-            Edit <Text style={styles.highlight}>App.tsx</Text> to change this
-            screen and then come back to see your edits.
-          </Section>
-          <Section title="See Your Changes">
-            <ReloadInstructions />
-          </Section>
-          <Section title="Debug">
-            <DebugInstructions />
-          </Section>
-          <Section title="Learn More">
-            Read the docs to discover what to do next:
-          </Section>
-          <LearnMoreLinks />
-        </View>
-      </ScrollView>
-    </SafeAreaView>
-  );
-}
-
-const styles = StyleSheet.create({
-  sectionContainer: {
-    marginTop: 32,
-    paddingHorizontal: 24,
-  },
-  sectionTitle: {
-    fontSize: 24,
-    fontWeight: '600',
-  },
-  sectionDescription: {
-    marginTop: 8,
-    fontSize: 18,
-    fontWeight: '400',
-  },
-  highlight: {
-    fontWeight: '700',
-  },
-});
+};
 
 export default App;
+
+// Link foto yang digunakan:
+// https://reactnative.dev/img/tiny_logo.png
+
+const styles = StyleSheet.create({
+  title: {
+    backgroundColor: 'yellow',
+    color: 'red',
+    fontSize: 30,
+    textAlign: 'center',
+    fontWeight: '600',
+  },
+  center: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    paddingTop: 40,
+    backgroundColor: '#fff',
+  },
+  logoBox: {
+    width: 80,
+    height: 80,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 8,
+  },
+  logo: {
+    width: 60,
+    height: 60,
+  },
+  plusContainer: {
+    width: 80,
+    height: 80,
+    marginTop: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  plusVertical: {
+    position: 'absolute',
+    width: 10,
+    height: 80,
+    backgroundColor: 'black',
+    left: 35,
+    top: 0,
+    borderRadius: 4,
+  },
+  plusHorizontal: {
+    position: 'absolute',
+    width: 80,
+    height: 10,
+    backgroundColor: 'black',
+    top: 35,
+    left: 0,
+    borderRadius: 4,
+  },
+});
